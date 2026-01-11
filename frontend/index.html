@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI-Based NIDS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>🔐 AI-Based Network Intrusion Detection</h1>
+  <p>Cyber Security Monitoring Dashboard</p>
+</header>
+
+<section class="stats">
+  <div class="stat-card">
+    <h3>Total Traffic</h3>
+    <p id="total">0</p>
+  </div>
+
+  <div class="stat-card danger">
+    <h3>Attacks</h3>
+    <p id="attacks">0</p>
+  </div>
+
+  <div class="stat-card safe">
+    <h3>Confidence</h3>
+    <p id="confidence">0%</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Analyze Network Traffic</h2>
+
+  <input id="f1" type="number" placeholder="Flow Duration">
+  <input id="f2" type="number" placeholder="Total Forward Packets">
+  <input id="f3" type="number" placeholder="Packet Length Mean">
+
+  <button onclick="analyze()">Analyze Traffic</button>
+
+  <h3 id="result"></h3>
+</section>
+
+<section class="chart-box">
+  <h2>Traffic Analysis</h2>
+  <canvas id="trafficChart"></canvas>
+</section>
+
+<footer>
+  <p>AI-Based NIDS | Cyber Security Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

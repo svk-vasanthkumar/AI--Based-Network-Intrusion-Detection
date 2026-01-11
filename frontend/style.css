@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 25px;
+  border-bottom: 1px solid #1e293b;
+}
+
+header h1 {
+  color: #38bdf8;
+  margin-bottom: 5px;
+}
+
+/* Stats cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.stat-card {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-card p {
+  font-size: 32px;
+  margin: 10px 0 0;
+  font-weight: bold;
+}
+
+.stat-card.safe {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.stat-card.danger {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* Input panel */
+.panel {
+  max-width: 500px;
+  margin: auto;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.panel h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #020617;
+  border: 1px solid #1e293b;
+  color: white;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #38bdf8;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  color: black;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+#result {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+/* Chart */
+.chart-box {
+  padding: 30px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.chart-box h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+  border-top: 1px solid #1e293b;
+  margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 20px;
+  }
+}
