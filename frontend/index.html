@@ -2,56 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>AI-Based NIDS</title>
+  <title>AI-Based NIDS Dashboard</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-<header>
-  <h1>🔐 AI-Based Network Intrusion Detection</h1>
-  <p>Cyber Security Monitoring Dashboard</p>
-</header>
+  <div class="app-container">
+    <header>
+      <div class="header-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <h1>AI-Based Network Intrusion Detection</h1>
+        <p>Real-Time Cyber Security Monitoring</p>
+      </div>
+    </header>
 
-<section class="stats">
-  <div class="stat-card">
-    <h3>Total Traffic</h3>
-    <p id="total">0</p>
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-icon info"><i class="fa-solid fa-server"></i></div>
+        <div>
+          <h3>Total Traffic</h3>
+          <p id="total">0</p>
+        </div>
+      </div>
+
+      <div class="stat-card danger-card">
+        <div class="stat-icon danger"><i class="fa-solid fa-bug"></i></div>
+        <div>
+          <h3>Attacks Blocked</h3>
+          <p id="attacks">0</p>
+        </div>
+      </div>
+
+      <div class="stat-card safe-card">
+        <div class="stat-icon safe"><i class="fa-solid fa-check-to-slot"></i></div>
+        <div>
+          <h3>AI Confidence</h3>
+          <p id="confidence">0%</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel glass-panel">
+        <h2><i class="fa-solid fa-microchip"></i> Analyze Traffic</h2>
+        
+        <div class="input-group">
+          <label><i class="fa-regular fa-clock"></i> Flow Duration</label>
+          <input id="f1" type="number" placeholder="e.g., 1500" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+          <label><i class="fa-solid fa-network-wired"></i> Total Forward Packets</label>
+          <input id="f2" type="number" placeholder="e.g., 4" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+          <label><i class="fa-solid fa-weight-hanging"></i> Packet Length Mean</label>
+          <input id="f3" type="number" placeholder="e.g., 65.5" autocomplete="off">
+        </div>
+
+        <button id="analyzeBtn" onclick="analyze()">
+          <span>Analyze Network Flow</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div id="result-container" class="hidden">
+          <h3 id="result"></h3>
+        </div>
+      </section>
+
+      <section class="chart-box glass-panel">
+        <h2><i class="fa-solid fa-chart-pie"></i> Traffic Analysis</h2>
+        <div class="canvas-container">
+          <canvas id="trafficChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><i class="fa-solid fa-lock"></i> AI-Based NIDS | Cyber Security Project</p>
+    </footer>
   </div>
 
-  <div class="stat-card danger">
-    <h3>Attacks</h3>
-    <p id="attacks">0</p>
-  </div>
-
-  <div class="stat-card safe">
-    <h3>Confidence</h3>
-    <p id="confidence">0%</p>
-  </div>
-</section>
-
-<section class="panel">
-  <h2>Analyze Network Traffic</h2>
-
-  <input id="f1" type="number" placeholder="Flow Duration">
-  <input id="f2" type="number" placeholder="Total Forward Packets">
-  <input id="f3" type="number" placeholder="Packet Length Mean">
-
-  <button onclick="analyze()">Analyze Traffic</button>
-
-  <h3 id="result"></h3>
-</section>
-
-<section class="chart-box">
-  <h2>Traffic Analysis</h2>
-  <canvas id="trafficChart"></canvas>
-</section>
-
-<footer>
-  <p>AI-Based NIDS | Cyber Security Project</p>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
